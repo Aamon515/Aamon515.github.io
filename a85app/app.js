@@ -106,7 +106,24 @@
     document.open();
     document.addEventListener("click", onClick);
     document.write(html);
+    // The page may still be loading its styles here, before it has a body.
+    if (window === window.top) {
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addLogout);
+      else addLogout();
+    }
     document.close();
+  }
+
+  function addLogout() {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "ออกจากระบบ";
+    button.style.cssText = "all:initial;position:fixed;left:12px;bottom:12px;z-index:2147483647;padding:9px 14px;border:1px solid #8fa3b5;border-radius:999px;background:#fff;color:#9b2525;font:700 13px 'Leelawadee UI','Segoe UI',Tahoma,sans-serif;cursor:pointer;box-shadow:0 2px 8px #0003";
+    button.addEventListener("click", () => { if (confirm("ออกจากระบบ A85?")) signedOut(); });
+    const style = document.createElement("style");
+    style.textContent = "@media print{#a85-logout{display:none!important}}#a85-logout:focus-visible{outline:3px solid #1767a3!important}";
+    button.id = "a85-logout";
+    document.body.append(style, button);
   }
 
   function showLogin(message) {
@@ -141,7 +158,7 @@
       $("login").hidden = true;
       $("loading").hidden = false;
       await start();
-    } catch { showLogin("ติดต่อเครื่อง A85 ไม่ได้ ตรวจว่าคอมเปิดอยู่"); }
+    } catch { showLogin("ติดต่อ joeamon.com ไม่ได้ (ไม่เกี่ยวกับรหัส) ตรวจว่าคอม A85 เปิดอยู่ และเน็ตของเครื่องนี้เปิด joeamon.com ได้"); }
     finally { const button = $("submit"); if (button) button.disabled = false; }
   });
   start();
