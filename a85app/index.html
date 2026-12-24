@@ -5,15 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>A85</title>
-<style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f7fb;font:16px/1.6 "Leelawadee UI","Segoe UI",Tahoma,sans-serif;color:#172536}main{width:min(390px,calc(100% - 32px));padding:30px;border:1px solid #d5e1ec;border-radius:16px;background:#fff}h1{margin:0 0 20px;font-size:26px;line-height:1.3}label{display:grid;gap:6px;font-weight:700}input{width:100%;padding:12px;border:1px solid #8fa3b5;border-radius:10px;font:inherit}button{width:100%;min-height:46px;margin-top:16px;border:0;border-radius:10px;background:#1767a3;color:#fff;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.6}:focus-visible{outline:3px solid #1767a3;outline-offset:2px}#error{margin:0 0 16px;padding:10px 12px;border-radius:9px;background:#fff0f0;color:#9b2525}</style>
+<style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f7fb;font:16px/1.6 "Leelawadee UI","Segoe UI",Tahoma,sans-serif;color:#172536}main{width:min(390px,calc(100% - 32px));padding:30px;border:1px solid #d5e1ec;border-radius:16px;background:#fff}h1{margin:0 0 20px;font-size:26px;line-height:1.3}label{display:grid;gap:6px;font-weight:700}input{width:100%;padding:12px;border:1px solid #8fa3b5;border-radius:10px;font:inherit}button{width:100%;min-height:46px;margin-top:16px;border:0;border-radius:10px;background:#1767a3;color:#fff;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.6}:focus-visible{outline:3px solid #1767a3;outline-offset:2px}input::-ms-reveal{display:none}#reveal{margin-top:8px;background:#fff;color:#1767a3;border:1px solid #8fa3b5}#error{margin:0 0 16px;padding:10px 12px;border-radius:9px;background:#fff0f0;color:#9b2525}</style>
 </head>
 <body>
 <p id="loading" role="status">กำลังโหลด A85…</p>
 <main id="login" hidden>
 <h1>เข้าสู่ระบบ A85</h1>
 <p id="error" role="alert" hidden></p>
-<form id="form"><label>รหัสผ่าน<input id="password" type="password" autocomplete="current-password" required></label><button id="submit">เข้าสู่ระบบ</button></form>
+<form id="form"><label>รหัสผ่าน<input id="password" type="password" autocomplete="current-password" required autocapitalize="none" spellcheck="false"></label><button id="reveal" type="button" aria-pressed="false">👁 แสดงรหัส</button><button id="submit">เข้าสู่ระบบ</button></form>
 </main>
+<script>
+document.getElementById("reveal").addEventListener("click", event => {
+  const input = document.getElementById("password"), show = input.type === "password";
+  input.type = show ? "text" : "password";
+  event.currentTarget.setAttribute("aria-pressed", String(show));
+  event.currentTarget.textContent = show ? "🙈 ซ่อนรหัส" : "👁 แสดงรหัส";
+  input.focus();
+});
+</script>
 <script src="app.js"></script>
 </body>
 </html>
